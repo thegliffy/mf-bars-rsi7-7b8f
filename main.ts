@@ -1,6 +1,6 @@
-// RSI(7) dip-buying mean reversion, long only. The market this replays fell ~9% over the window, so
-// buy-and-hold bled; instead of riding the fall this buys each symbol only when its fast RSI is
-// oversold and sells the whole position when it recovers, turning the hourly noise into round trips.
+// RSI(7) dip-buying mean reversion, long only. This replay's market fell ~9% over the window, so
+// buy-and-hold bled; rather than ride the fall, we buy a symbol only when its fast RSI goes
+// oversold and sell the whole position when it recovers, turning hourly noise into round trips.
 //
 //   - RSI(7), Wilder's smoothing, per symbol over its own closes: the first RSI lands on the symbol's
 //     8th close (7 changes); the first average gain/loss is the mean of those 7 changes, then each new
@@ -16,7 +16,7 @@
 //     fees.min_notional_quote_units it buys nothing. Sells are sent before the buys (their proceeds
 //     fund later replies, never this one), at most caps.max_orders_per_bar in all.
 //   - Slippage left wide open (MAX_SLIPPAGE_BPS = 10_000): the slice is small against the pool depth,
-//     so a trade is never refused for the price moving in the latency.
+//     so no trade is ever refused over a latency price move.
 //
 // Laid out like an entrant's repository: the grader runs `node /bot/main.ts` with this directory
 // mounted at /bot; vendor/makefun-bars.ts is a byte-identical copy of bars/sdk/makefun-bars.ts.
